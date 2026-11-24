@@ -320,11 +320,50 @@ table Fact_SalesAnalysis
 
 		annotation SummarizationSetBy = Automatic
 
+	column FromForecastOrder
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(3)
+		lineageTag: 5ca37dc5-74a3-4f7b-b698-71e0d76abed4
+		summarizeBy: none
+		sourceColumn: FromForecastOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 94264d1e-2ba5-4fe2-8c91-47ff511f5d65
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		sourceProviderType: nvarchar(800)
+		lineageTag: 5ec17f51-16dc-4ca9-b742-d98ee7e8ae3f
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsKit
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(3)
+		lineageTag: 040cf0f6-e399-482d-844b-7a004972547d
+		summarizeBy: none
+		sourceColumn: IsKit
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Fact_SalesAnalysis = m
 		mode: directQuery
 		source =
 				let
-				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [SalesAnalysisLineID]#(lf)      ,[DocumentHeaderID]#(lf)      ,[DocumentNumber]#(lf)      ,[DocType]#(lf)      ,[SalesDateKey]#(lf)      ,[ProductID]#(lf)      ,[CustomerID]#(lf)      ,[BranchID]#(lf)      ,[SalesRepID]#(lf)      ,[StockBranchID]#(lf)      ,[OriginalBranchID]#(lf)      ,[CustomerCode]#(lf)      ,[ProductCode]#(lf)      ,[CostCentre]#(lf)      ,[DepartmentID]#(lf)      ,[OrderSource]#(lf)      ,[SalesOrderNumber]#(lf),SalesOrderType#(lf)      ,[QuantitySold]#(lf)      ,[NetSalesAmount]#(lf)      ,[NetCostAmount]#(lf)      ,[GrossProfitValue]#(lf)      ,[NetSellingCostAmount]#(lf)      ,[AverageCost]#(lf)      ,[AveragePerUnitCost]#(lf)      ,[PotentialRebateAmount]#(lf)      ,[SellingCostRebate]#(lf)      ,[SupplierPriceSupportAmount]#(lf)      ,[OriginalPricePerUnit]#(lf)      ,[SellingPricePerUnit]#(lf)  FROM [Tippers].[dbo].[Fact_SalesAnalysis]#(lf)"])
+				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [SalesAnalysisLineID]#(lf)      ,[DocumentHeaderID]#(lf)      ,[DocumentNumber]#(lf)      ,[DocType]#(lf)      ,[SalesDateKey]#(lf)      ,[ProductID]#(lf)      ,[CustomerID]#(lf)      ,[BranchID]#(lf)      ,[SalesRepID]#(lf)      ,[StockBranchID]#(lf)      ,[OriginalBranchID]#(lf)      ,[CustomerCode]#(lf)      ,[ProductCode]#(lf)      ,[ProductDescription]#(lf)      ,[IsKit]#(lf)      ,[CostCentre]#(lf)      ,[DepartmentID]#(lf)      ,[OrderSource]#(lf)      ,[SalesOrderNumber]#(lf)      ,[SalesOrderID]#(lf)      ,[SalesOrderType]#(lf)      ,[QuantitySold]#(lf)      ,[NetSalesAmount]#(lf)      ,[NetCostAmount]#(lf)      ,[GrossProfitValue]#(lf)      ,[NetSellingCostAmount]#(lf)      ,[AverageCost]#(lf)      ,[AveragePerUnitCost]#(lf)      ,[PotentialRebateAmount]#(lf)      ,[SellingCostRebate]#(lf)      ,[SupplierPriceSupportAmount]#(lf)      ,[OriginalPricePerUnit]#(lf)      ,[SellingPricePerUnit]#(lf)      ,[FromForecastOrder]#(lf)  FROM [Tippers].[dbo].[Fact_SalesAnalysis]"])
 				in
 				    Source
 

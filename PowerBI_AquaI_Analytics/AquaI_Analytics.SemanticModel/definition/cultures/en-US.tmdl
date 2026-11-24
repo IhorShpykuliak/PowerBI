@@ -1281,19 +1281,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Total Amount"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Amount": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    }
 			  }
 			}

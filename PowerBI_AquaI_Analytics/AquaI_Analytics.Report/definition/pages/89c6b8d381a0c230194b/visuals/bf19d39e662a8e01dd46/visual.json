@@ -503,6 +503,20 @@
           }
         },
         "type": "Categorical"
+      },
+      {
+        "name": "4338ef7083edca75d808",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Qty"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
