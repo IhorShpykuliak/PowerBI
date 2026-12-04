@@ -3,6 +3,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+
 ALTER VIEW [dbo].[Dim_Product] AS
 
 WITH IQAvgCost AS
@@ -159,7 +160,7 @@ SELECT
                 (
                     CEILING((altUSD.C_LISTPRICEACTUAL / ex.exRate) * 100) / 100.0
                     +
-                    (((m.C_LENGTH * m.C_WIDTH * m.C_HEIGHT) / 1000000000.0) / 666000.0)
+                    (((m.C_LENGTH * m.C_WIDTH * m.C_HEIGHT) / 1000000000) / 66 * 6000)
                 )
                 *
                 (1 + ISNULL(comc.C_D_RATE, 0) / 100.0)
@@ -181,7 +182,16 @@ SELECT
     Cat.C_DESCRIPTION AS CategoryDescription,
     Cat.C_D_PIDEPARTMENT AS CategoryPIDepartment,
     Cgroup.C_DESCRIPTION AS CategoryGroupDescription,
-    Colour.C_DESCRIPTION AS ProductColour
+    Colour.C_DESCRIPTION AS ProductColour,
+
+    -- Import Duty / Commodity Code
+    com.C_ID AS ImportDutySettingsID,
+    comc.C_COMMODITYNUMBER AS CommodityNumber,
+    comc.C_DESCRIPTION AS CommodityDescription,
+    comc.C_CN8CODE AS CN8Code,
+    comc.C_DEFAULTPRODUCTINTRASTATSETTINGS AS DefaultProductIntrastatSettings,
+    COALESCE(orig.C_CODE, orig.C_NAME) AS CountryOfOrigin,
+    COALESCE(dest.C_CODE, dest.C_NAME) AS CountryOfDestination
 FROM [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_PRODUCT] p WITH (NOLOCK)
 CROSS JOIN ExchangeRate ex
 LEFT JOIN KitComponentsAgg kc ON kc.ParentProductID = p.C_ID
@@ -195,6 +205,8 @@ LEFT JOIN [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_PRODUCT_MEASUREMENTS] m WITH (N
 LEFT JOIN USDAltPurchasing altUSD ON altUSD.Product_ID = p.C_ID AND altUSD.rn = 1
 LEFT JOIN [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_PRODUCT_IMPORTDUTYSETTINGS] com WITH (NOLOCK) ON com.C_ID = p.C_IMPORTDUTYSETTINGS
 LEFT JOIN [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_IS_COMMODITYCODE] comc WITH (NOLOCK) ON comc.C_ID = com.C_COMMODITYCODE
+LEFT JOIN [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_COUNTRY] orig WITH (NOLOCK) ON orig.C_ID = com.C_COUNTRYOFORIGIN
+LEFT JOIN [Intact_IQ_Walter_Tipper_Ltd].[dbo].[T_COUNTRY] dest WITH (NOLOCK) ON dest.C_ID = com.C_DESTINATIONCOUNTRY
 LEFT JOIN IQAvgCost i ON i.C_PRODUCT = p.C_ID
 LEFT JOIN SalesYTD Ytd ON Ytd.Product_ID = p.C_ID
 LEFT JOIN SupplierPurchasingYTD SPY ON SPY.Product_ID = p.C_ID

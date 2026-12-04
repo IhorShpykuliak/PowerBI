@@ -414,11 +414,60 @@ table Dim_Product
 
 		annotation SummarizationSetBy = Automatic
 
+	column ImportDutySettingsID
+		dataType: int64
+		formatString: 0
+		lineageTag: d7372b99-dba5-4fd9-8736-c8a86af2baa9
+		summarizeBy: count
+		sourceColumn: ImportDutySettingsID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityNumber
+		dataType: string
+		lineageTag: 52658d33-f3da-4e36-9802-a5f02acecaf0
+		summarizeBy: none
+		sourceColumn: CommodityNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityDescription
+		dataType: string
+		lineageTag: 59e2f74d-074c-4d7d-bfb6-4b5d2f32e12a
+		summarizeBy: none
+		sourceColumn: CommodityDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column CN8Code
+		dataType: string
+		lineageTag: a4954e0c-f102-4a14-babe-70c3ca480e4f
+		summarizeBy: none
+		sourceColumn: CN8Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryOfOrigin
+		dataType: string
+		lineageTag: 7539810b-1a0b-46e2-90db-3bdfd3f062b9
+		summarizeBy: none
+		sourceColumn: CountryOfOrigin
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryOfDestination
+		dataType: string
+		lineageTag: 984d0fa3-0ec0-4679-8c9a-94b91c8e13e1
+		summarizeBy: none
+		sourceColumn: CountryOfDestination
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Dim_Product = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [ProductID]#(lf)      ,[ProdCode]#(lf)      ,[ProdDescription]#(lf)      ,[Department]#(lf)      ,[ProductType]#(lf)      ,[SupplierName]#(lf)      ,[SupplierCode]#(lf)      ,[StockingStatus]#(lf)      ,[SearchKeywords]#(lf)      ,[SupplierProductCode]#(lf)      ,[KitComponents]#(lf)      ,[Length]#(lf)      ,[Width]#(lf)      ,[Height]#(lf)      ,[GrossWeight]#(lf)      ,[CBM]#(lf)      ,[StockLevel]#(lf)      ,[OutstandingSO]#(lf)      ,[OutstandingPO]#(lf)      ,[EffectiveStockLevel]#(lf)      ,[SalesYtdQty]#(lf)      ,[SalesYtdAmount]#(lf)      ,[QtyPurchasedYtd]#(lf)      ,[ExchangeRateUSD]#(lf)      ,[ListPriceActual]#(lf)      ,[USDListPrice]#(lf)      ,[DutyRatePercentage]#(lf)      ,[StandardCost]#(lf)      ,[AvgCost]#(lf)      ,[CalculatedLandedCost]#(lf)      ,[AquaICode]#(lf)      ,[AquaIDescription]#(lf)      ,[WyndamCode]#(lf)      ,[WyndamDescription]#(lf)      ,[ManufacturerStockCode]#(lf)      ,[MOQ]#(lf)      ,[GrowthFactor]#(lf)      ,[PackSize]#(lf)      ,[CoreProduct]#(lf),CategoryDescription#(lf),CategoryPIDepartment#(lf),CategoryGroupDescription#(lf),ProductColour#(lf)  FROM [Tippers].[dbo].[Dim_Product]"]),
+				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [ProductID]#(lf)      ,[ProdCode]#(lf)      ,[ProdDescription]#(lf)      ,[Department]#(lf)      ,[ProductType]#(lf)      ,[SupplierName]#(lf)      ,[SupplierCode]#(lf)      ,[StockingStatus]#(lf)      ,[SearchKeywords]#(lf)      ,[SupplierProductCode]#(lf)      ,[KitComponents]#(lf)      ,[Length]#(lf)      ,[Width]#(lf)      ,[Height]#(lf)      ,[GrossWeight]#(lf)      ,[CBM]#(lf)      ,[StockLevel]#(lf)      ,[OutstandingSO]#(lf)      ,[OutstandingPO]#(lf)      ,[EffectiveStockLevel]#(lf)      ,[SalesYtdQty]#(lf)      ,[SalesYtdAmount]#(lf)      ,[QtyPurchasedYtd]#(lf)      ,[ExchangeRateUSD]#(lf)      ,[ListPriceActual]#(lf)      ,[USDListPrice]#(lf)      ,[DutyRatePercentage]#(lf)      ,[StandardCost]#(lf)      ,[AvgCost]#(lf)      ,[CalculatedLandedCost]#(lf)      ,[AquaICode]#(lf)      ,[AquaIDescription]#(lf)      ,[WyndamCode]#(lf)      ,[WyndamDescription]#(lf)      ,[ManufacturerStockCode]#(lf)      ,[MOQ]#(lf)      ,[GrowthFactor]#(lf)      ,[PackSize]#(lf)      ,[CoreProduct]#(lf),CategoryDescription#(lf),CategoryPIDepartment#(lf),CategoryGroupDescription#(lf),ProductColour#(lf),ImportDutySettingsID#(lf),CommodityNumber#(lf),CommodityDescription#(lf),CN8Code#(lf),CountryOfOrigin#(lf),CountryOfDestination#(lf)  FROM [Tippers].[dbo].[Dim_Product]"]),
 				    #"Added Custom" = Table.AddColumn(Source, "AquaICode & AquaIDescription", each [AquaICode]& " - " &[AquaIDescription]),
 				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "TippersCode&Descr", each [ProdCode]& " - " &[ProdDescription]),
 				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "WyndamCode&Descr", each [WyndamCode]& " - " &[WyndamDescription])
