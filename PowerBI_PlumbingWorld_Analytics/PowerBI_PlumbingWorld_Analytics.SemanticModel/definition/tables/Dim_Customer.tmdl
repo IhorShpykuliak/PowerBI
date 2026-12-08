@@ -1,0 +1,139 @@
+table Dim_Customer
+	lineageTag: 3111808c-243a-4e55-8857-02fe2a80b11a
+
+	column CustomerID
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 538d3a04-644c-45f1-9818-4b0518742bae
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: nvarchar(20)
+		lineageTag: 528a92a3-2dd1-445e-ad07-e603cc0260dc
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: nvarchar(55)
+		lineageTag: 317143ff-c334-4feb-bfd3-81f9d9a50eec
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TradingName
+		dataType: string
+		sourceProviderType: nvarchar(55)
+		lineageTag: 4a13d14d-cc16-4c68-bb0b-15874c73b0e5
+		summarizeBy: none
+		sourceColumn: TradingName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCodeNorm
+		dataType: string
+		sourceProviderType: nvarchar(20)
+		lineageTag: f84a808c-faf7-4125-b08f-a015d2cde672
+		summarizeBy: none
+		sourceColumn: CustomerCodeNorm
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkflowStatusID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 67263e4a-1e0e-4f9f-a01d-367879e5d32d
+		summarizeBy: count
+		sourceColumn: WorkflowStatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditStatusID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8902487a-27cc-4cfa-8a8e-e87afd74bac4
+		summarizeBy: count
+		sourceColumn: CreditStatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCategoryID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: b3b0b7b7-95bd-4fba-8e14-6623e73d1a94
+		summarizeBy: count
+		sourceColumn: CustomerCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeBranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7f8b8604-b127-4c47-921e-130471c4b022
+		summarizeBy: none
+		sourceColumn: HomeBranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRepID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7adb90db-2334-4c67-8377-fa7a5d17b697
+		summarizeBy: count
+		sourceColumn: SalesRepID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		sourceProviderType: varchar(24)
+		lineageTag: 03fa66af-acf7-4607-9bc9-ba4cc1876001
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: nvarchar(35)
+		lineageTag: 6f3b2f72-17ca-4069-811a-cbb38b8f2d6d
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		sourceProviderType: nvarchar(400)
+		lineageTag: 6f8792f1-abe8-4362-8da0-25d1c85f50ab
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customer = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [CustomerID]#(lf)      ,[CustomerCode]#(lf)      ,[CustomerName]#(lf)      ,[TradingName]#(lf)      ,[CustomerCodeNorm]#(lf)      ,[WorkflowStatusID]#(lf)      ,[CreditStatusID]#(lf)      ,[CustomerCategoryID]#(lf)      ,[HomeBranchID]#(lf)      ,[SalesRepID]#(lf)      ,[Address]#(lf)      ,[Phone]#(lf)      ,[EmailAddress]#(lf)  FROM [Tippers].[dbo].[Dim_Customer]"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

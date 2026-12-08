@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PowerBI_PlumbingWorld_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "663bc80a-b2f9-44b5-9f8d-ca1c2f72a66d"
+  }
+}

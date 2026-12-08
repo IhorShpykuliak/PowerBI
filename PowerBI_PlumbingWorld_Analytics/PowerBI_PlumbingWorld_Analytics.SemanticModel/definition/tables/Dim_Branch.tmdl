@@ -1,0 +1,48 @@
+table Dim_Branch
+	lineageTag: 8218b69d-23af-47e0-95b2-39e22d868973
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		lineageTag: 57c73a8a-eacf-495d-b98b-f7299f3d9feb
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchCode
+		dataType: string
+		lineageTag: 6856c9c3-345f-451d-a754-373c35020764
+		summarizeBy: none
+		sourceColumn: BranchCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchName
+		dataType: string
+		lineageTag: fc5fb001-e627-4476-91e3-58f157038696
+		summarizeBy: none
+		sourceColumn: BranchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchAddress
+		dataType: string
+		lineageTag: d2ef10b8-5e66-4a67-83ac-69ab9326fa82
+		summarizeBy: none
+		sourceColumn: BranchAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Branch = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("SER-SQL-01\SQL", "Tippers", [Query="SELECT [BranchID]#(lf)      ,[BranchCode]#(lf)      ,[BranchName]#(lf)      ,[BranchAddress]#(lf)  FROM [Tippers].[dbo].[Dim_Branch]"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

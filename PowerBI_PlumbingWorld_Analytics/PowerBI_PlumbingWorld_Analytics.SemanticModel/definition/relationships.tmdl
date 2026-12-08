@@ -1,0 +1,4 @@
+relationship 9688c85a-4790-e029-7d7a-087eedd87b9c
+	fromColumn: Dim_Customer.HomeBranchID
+	toColumn: Dim_Branch.BranchID
+
